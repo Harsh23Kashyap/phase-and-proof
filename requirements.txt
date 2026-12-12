@@ -1,0 +1,13 @@
+jax==0.7.0
+diffrax==0.7.0
+equinox==0.13.0
+graphviz==0.21
+jaxtyping==0.3.2
+numpy==2.3.2
+PySMT==0.9.6
+scipy==1.16.1
+sympy==1.14.0
+tqdm==4.67.1
+matplotlib==3.10.3
+networkx==3.5
+z3-solver==4.15.3.0
