@@ -1,0 +1,36 @@
+{
+  "cases": 896,
+  "certified": 825,
+  "initial_greedy_certified": 762,
+  "additional_certificates": 63,
+  "fixed_optimal": 837,
+  "candidate_optimal": 857,
+  "initial_greedy_optimal": 794,
+  "candidate_minus_fixed_cut": {
+    "wins": 20,
+    "ties": 876,
+    "losses": 0
+  },
+  "actual_rhs_evaluations": {
+    "fixed": 758215,
+    "candidate": 101910
+  },
+  "false_certificates": 0,
+  "source_decoder_acceptance_by_lift": {
+    "default": {
+      "-16": 893,
+      "0": 597,
+      "16": 892
+    },
+    "atol0.1": {
+      "-16": 895,
+      "0": 818,
+      "16": 895
+    },
+    "fixed_angular": {
+      "-16": 818,
+      "0": 818,
+      "16": 818
+    }
+  }
+}
