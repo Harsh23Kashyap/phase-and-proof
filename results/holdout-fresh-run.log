@@ -1,0 +1,118 @@
+Recorded 4 /256 cases
+Recorded 8 /256 cases
+Recorded 12 /256 cases
+Recorded 16 /256 cases
+Recorded 20 /256 cases
+Recorded 24 /256 cases
+Recorded 28 /256 cases
+Recorded 32 /256 cases
+Recorded 36 /256 cases
+Recorded 40 /256 cases
+Recorded 44 /256 cases
+Recorded 48 /256 cases
+Recorded 52 /256 cases
+Recorded 56 /256 cases
+Recorded 60 /256 cases
+Recorded 64 /256 cases
+Recorded 68 /256 cases
+Recorded 72 /256 cases
+Recorded 76 /256 cases
+Recorded 80 /256 cases
+Recorded 84 /256 cases
+Recorded 88 /256 cases
+Recorded 92 /256 cases
+Recorded 96 /256 cases
+Recorded 100 /256 cases
+Recorded 104 /256 cases
+Recorded 108 /256 cases
+Recorded 112 /256 cases
+Recorded 116 /256 cases
+Recorded 120 /256 cases
+Recorded 124 /256 cases
+Recorded 128 /256 cases
+Recorded 132 /256 cases
+Recorded 136 /256 cases
+Recorded 140 /256 cases
+Recorded 144 /256 cases
+Recorded 148 /256 cases
+Recorded 152 /256 cases
+Recorded 156 /256 cases
+Recorded 160 /256 cases
+Recorded 164 /256 cases
+Recorded 168 /256 cases
+Recorded 172 /256 cases
+Recorded 176 /256 cases
+Recorded 180 /256 cases
+Recorded 184 /256 cases
+Recorded 188 /256 cases
+Recorded 192 /256 cases
+Recorded 196 /256 cases
+Recorded 200 /256 cases
+Recorded 204 /256 cases
+Recorded 208 /256 cases
+Recorded 212 /256 cases
+Recorded 216 /256 cases
+Recorded 220 /256 cases
+Recorded 224 /256 cases
+Recorded 228 /256 cases
+Recorded 232 /256 cases
+Recorded 236 /256 cases
+Recorded 240 /256 cases
+Recorded 244 /256 cases
+Recorded 248 /256 cases
+Recorded 252 /256 cases
+Recorded 256 /256 cases
+{
+  "cases": 256,
+  "certified": 135,
+  "initial_greedy_certified": 86,
+  "additional_certificates": 49,
+  "fixed_optimal": 237,
+  "candidate_optimal": 238,
+  "initial_greedy_optimal": 164,
+  "candidate_minus_fixed_cut": {
+    "wins": 1,
+    "ties": 255,
+    "losses": 0
+  },
+  "actual_rhs_evaluations": {
+    "fixed": 311546,
+    "candidate": 193721
+  },
+  "false_certificates": 0,
+  "source_decoder_acceptance_by_lift": {
+    "default": {
+      "-16": 253,
+      "0": 102,
+      "16": 249
+    },
+    "atol0.1": {
+      "-16": 254,
+      "0": 180,
+      "16": 253
+    },
+    "fixed_angular": {
+      "-16": 180,
+      "0": 180,
+      "16": 180
+    }
+  },
+  "guarded_optimal": 240,
+  "guarded_comparisons": {
+    "fixed": {
+      "wins": 3,
+      "ties": 253,
+      "losses": 0
+    },
+    "initial_greedy": {
+      "wins": 76,
+      "ties": 180,
+      "losses": 0
+    },
+    "candidate": {
+      "wins": 2,
+      "ties": 254,
+      "losses": 0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+Independently integrated 112 /256
+Independently integrated 224 /256
+{
+  "cases": 256,
+  "max_absolute_normalized_phase_difference": 2.560985627342305e-06,
+  "fixed_cut_disagreements": 0,
+  "comparison": "native compiled DOP853 rtol1e-8/atol1e-10 versus independently re-expressed RK45 rtol1e-10/atol1e-12"
+}

@@ -21,6 +21,6 @@
   "scope_limit": "Notclaiming18pagepublishedACMversionread;currentcodecoefficientdiffersfrompreprint",
   "sha256": "1563b59d4b19a3f5a42342055c9e4271b716db1038d475ff465382a629bb30ce",
   "source_revision": "b7c92449685b4e4be2abc4f50157dd766304ccf2",
-  "source_reading": "README/max_cut/spec/scripts/setup/requirements full;Ark wrapper288lines,solver43,attribute_def91,trainable117,validator124,rewrite180full;compilerselectedcore300-510andpreviouspartialoutput,notfull1305;othermodulesnotclaimedfullyread",
+  "source_reading": "README/max_cut/spec/scripts/setup/requirements full;Ark wrapper288lines,solver43,attribute_def91,trainable117,validator124,rewrite180full;compilerselectedcore300-510andpreviouspartialoutput,notfull1305;othermodulesnotclaimedfullyread; subsequentlyCDG380-643andtypes1-150read,notfullfiles",
   "source_license": "No root license found; cache excluded from publication"
 }

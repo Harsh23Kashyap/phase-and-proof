@@ -1,0 +1,19 @@
+{
+  "original": {
+    "cases": 896,
+    "initial_greedy_regressions": [
+      557
+    ],
+    "greedy_policy_and_decoder_reconstruction": true,
+    "all_summary_fields_recomputed": true
+  },
+  "holdout": {
+    "cases": 256,
+    "initial_greedy_regressions": [
+      219,
+      223
+    ],
+    "greedy_policy_and_decoder_reconstruction": true,
+    "all_summary_fields_recomputed": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "fresh_process_exit": 0,
+  "files": {
+    "records.json": {
+      "bytes": 2254584,
+      "sha256": "b230882bd66dea1270e38528d3b4bf00d183c60666c68fdfc4cc63d05f082077",
+      "equal": true
+    },
+    "summary.json": {
+      "bytes": 956,
+      "sha256": "199895d2cf85dbae76600ebdb42e369e79cac8267436ad29f20a80346dd4a3e1",
+      "equal": true
+    },
+    "fixed-traces.npy": {
+      "bytes": 16400512,
+      "sha256": "5eca6d8dcae8c44fa79d3110698725857d64e02a985041ff9f5bc6a20dc0faf6",
+      "equal": true
+    },
+    "journal.jsonl": {
+      "bytes": 1120615,
+      "sha256": "a5a47337aa8456860cb3c822d4824fa2f42aad7a040ebeefd608042af26a884f",
+      "equal": true
+    },
+    "COMPLETE.json": {
+      "bytes": 126,
+      "sha256": "c8cff8f4f1df55658640ad0f0787e1e705a79eb0c66101370dfde1846150ee30",
+      "equal": true
+    }
+  },
+  "independent_cut_checker": "All256cases, exactcutoptima, odd-cyclecertificates, chunk/RHScounts, traceendpoints and invariantdecoder pass",
+  "private_source_cache_copied_unchanged": true,
+  "source_revision": "b7c92449685b4e4be2abc4f50157dd766304ccf2"
+}
