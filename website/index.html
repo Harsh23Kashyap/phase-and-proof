@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Review oscillator Max-Cut results, inspect an optimality certificate and test a partition against the recorded evidence."
+    />
+    <title>Phase & Proof · Can the solver stop here?</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#bench">Skip to the certificate desk</a>
+    <header>
+      <a class="brand" href="#"
+        >Phase <span>&</span> Proof<small>AN OSCILLATOR CUT STUDY</small></a
+      ><a href="https://github.com/Harsh23Kashyap/phase-and-proof"
+        >Code & records ↗</a
+      >
+    </header>
+    <main>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">RELATED TO ARK · STANFORD NCS LAB</p>
+          <h1>Can the solver<br />stop here?</h1>
+          <p class="intro">
+            A good-looking partition is not a proof. Pair an oscillator result
+            with a checkable cut certificate—and keep the cheaper baseline in
+            view.
+          </p>
+          <a class="cta" href="#bench"
+            >Inspect a real case <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <div class="opening-result">
+          <p class="eyebrow">NEW EIGHT-VERTEX HOLDOUT · 256 CASES</p>
+          <div class="result-number">240<span>/256</span></div>
+          <p>
+            optimal cuts with the incumbent-retaining wrapper<br /><span
+              class="muted-light"
+              >237 with fixed integration · 164 with initialization greedy</span
+            >
+          </p>
+          <p class="scope">
+            37.82% fewer integration RHS evaluations.<br />Small authored
+            graphs; no hardware speedup established.
+          </p>
+        </div>
+      </section>
+      <section id="bench" tabindex="-1">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 / CERTIFICATE DESK</p>
+            <h2>A partition you can check.</h2>
+          </div>
+          <p>
+            Choose a saved case. Inspect the witness.<br />Flip a vertex to test
+            a different partition locally.
+          </p>
+        </div>
+        <p id="status" role="status">
+          Loading and verifying the evidence index…
+        </p>
+        <button id="retry" hidden>Retry loading evidence</button>
+        <div class="controls">
+          <label
+            >Study<select id="study" disabled>
+              <option value="holdout">Eight-vertex holdout · 256 cases</option>
+              <option value="original">Original study · 896 cases</option>
+            </select></label
+          ><label>Graph<select id="graph" disabled></select></label
+          ><label
+            >Initial state<select id="start" disabled>
+              <option value="0">Start 1</option>
+              <option value="1">Start 2</option>
+              <option value="2">Start 3</option>
+              <option value="3">Start 4</option>
+            </select></label
+          ><label
+            >Coupling offset<select id="offset" disabled>
+              <option value="0">None</option>
+              <option value="0.01">1% relative std</option>
+            </select></label
+          ><label>Proposed cut<select id="policy" disabled></select></label>
+        </div>
+        <div id="work" hidden>
+          <div class="case-line">
+            <p id="case-label"></p>
+            <p id="origin"></p>
+          </div>
+          <div class="desk">
+            <div class="topology">
+              <div class="graph-title">
+                <h3>Proposed partition</h3>
+                <span>Rust: cut edge · Dashed: uncut</span>
+              </div>
+              <svg
+                id="network"
+                viewBox="0 0 560 440"
+                role="img"
+                aria-labelledby="netTitle netDesc"
+              ></svg>
+              <div
+                id="vertices"
+                role="group"
+                aria-label="Change a vertex partition locally"
+              ></div>
+              <button id="reset">Restore saved partition</button>
+              <p id="edit-status" role="status" class="fine"></p>
+            </div>
+            <div class="proof">
+              <p class="eyebrow">INDEPENDENT LOCAL CHECK</p>
+              <h3 id="verdict"></h3>
+              <div class="cut-values">
+                <div><span>Your cut</span><strong id="cut"></strong></div>
+                <div><span>Upper bound</span><strong id="bound"></strong></div>
+              </div>
+              <p id="argument"></p>
+              <p id="oracle" class="evaluation"></p>
+              <h4>Inspect an odd-cycle witness</h4>
+              <div
+                id="cycles"
+                role="group"
+                aria-label="Highlight a certificate cycle"
+              ></div>
+              <p id="cycle-detail" class="fine"></p>
+              <p class="fine">
+                Every odd cycle leaves at least one edge uncut. Edge-disjoint
+                cycles give independent contributions to the bound. The exact
+                optimum below is evaluation-only and did not drive stopping.
+              </p>
+            </div>
+          </div>
+          <div class="comparison">
+            <div>
+              <p class="eyebrow">CHEAPER CONTROL</p>
+              <h3 id="initial-title"></h3>
+              <p id="initial-detail"></p>
+            </div>
+            <div>
+              <p class="eyebrow">ACTUAL INTEGRATION WORK</p>
+              <h3 id="work-title"></h3>
+              <p id="work-detail"></p>
+            </div>
+          </div>
+          <details>
+            <summary>Actual stopping path and exact policy comparison</summary>
+            <p>
+              The wrapper checks after native integration chunks. These are
+              recorded cuts and RHS evaluations, not an estimated replay saving.
+              Retaining an incumbent changes the returned cut, not the stopping
+              path.
+            </p>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Saved policy comparison"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>Policy</th>
+                    <th>Cut</th>
+                    <th>RHS evaluations</th>
+                    <th>Certified</th>
+                  </tr>
+                </thead>
+                <tbody id="policy-rows"></tbody>
+              </table>
+            </div>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Actual chunk history"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>Checkpoint</th>
+                    <th>Cycles computed</th>
+                    <th>Greedy cut</th>
+                    <th>Chunk RHS evaluations</th>
+                  </tr>
+                </thead>
+                <tbody id="history-rows"></tbody>
+              </table>
+            </div>
+          </details>
+          <div class="phase-section">
+            <div class="phase-heading">
+              <div>
+                <p class="eyebrow">FIXED-RUN PHASE TRACE</p>
+                <h3>Watch the oscillators settle.</h3>
+              </div>
+              <button id="play">Play phase trace</button>
+            </div>
+            <svg
+              id="dials"
+              viewBox="0 0 840 140"
+              role="img"
+              aria-labelledby="dialTitle dialDesc"
+            ></svg
+            ><label class="frame-label"
+              >Recorded fixed-run checkpoint<input
+                id="frame"
+                type="range"
+                min="0"
+                max="100"
+                value="0" /></label
+            ><output id="frame-value" aria-live="off"></output>
+            <p class="fine">
+              101 exact saved checkpoints from the separate fixed-horizon run.
+              These dials are not the chunked stopping trajectory or the locally
+              edited partition. Full 1,001-point traces are retained in the
+              repository.
+            </p>
+          </div>
+          <details>
+            <summary>Phase representation and the released decoder</summary>
+            <p>
+              Adding full periods preserves physical phases. The released
+              decoder's relative tolerance can nevertheless change acceptance.
+              This is a secondary audit on saved phases; lifted phases were not
+              separately simulated. More accepted cases does not mean better
+              cuts.
+            </p>
+            <label
+              >Full-period lift<select id="lift">
+                <option value="-16">−16 periods</option>
+                <option value="0" selected>No lift</option>
+                <option value="16">+16 periods</option>
+              </select></label
+            >
+            <div id="decoder"></div>
+          </details>
+          <label class="memo"
+            >Review note · stored on this device<textarea
+              id="note"
+              rows="3"
+              maxlength="4000"
+              placeholder="What does this certificate establish, and what remains unproven?"
+            ></textarea>
+          </label>
+          <p id="saved" role="status" class="fine"></p>
+          <div class="downloads">
+            <button id="json">Download case & local review · JSON</button
+            ><button id="csv">Download reviewed cut · CSV</button
+            ><button id="history-csv">Download stopping history · CSV</button>
+          </div>
+        </div>
+      </section>
+      <section class="findings">
+        <p class="eyebrow">02 / WHAT THE EXPERIMENT FOUND</p>
+        <h2>The baseline matters.<br />So does the witness.</h2>
+        <div class="findings-grid">
+          <div>
+            <p>
+              The holdout wrapper reached the exact optimum in 240/256 cases.
+              Only 135 had certificates from this bound. An uncertified result
+              can still be optimal; the bound was loose in 120 cases.
+            </p>
+            <p>
+              Initialization greedy already solved 164 cases without integrating
+              an ODE. The wrapper improved 76 cuts over that control and tied
+              the rest. Keeping a best incumbent is ordinary search bookkeeping,
+              not a new optimization algorithm.
+            </p>
+            <button id="regression" disabled>
+              Inspect the first candidate’s regression
+            </button>
+            <p class="fine">
+              The original candidate once returned a worse cut than it had at
+              initialization. That result remains preserved. The incumbent
+              correction was registered before the separate holdout.
+            </p>
+          </div>
+          <div>
+            <h3>Holdout: actual RHS evaluations</h3>
+            <svg
+              id="budget"
+              hidden
+              viewBox="0 0 500 190"
+              role="img"
+              aria-labelledby="budgetTitle budgetDesc"
+            ></svg>
+            <p class="fine">
+              Counts exclude compilation, certificate construction and other
+              wrapper costs. They are not elapsed time or analog energy.
+            </p>
+            <h3>Exact optimum reached</h3>
+            <div class="scoreboard">
+              <p>
+                <span>Initialization greedy</span><strong>164 / 256</strong>
+              </p>
+              <p>
+                <span>Fixed integration + greedy</span
+                ><strong>237 / 256</strong>
+              </p>
+              <p>
+                <span>Incumbent-retaining wrapper</span
+                ><strong>240 / 256</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary>
+            Original study and prospective holdout: full result scope
+          </summary>
+          <p>
+            The original 896 cases cover every labelled four-vertex graph, 48
+            hash-selected connected six-vertex graphs, four starts and two
+            offset conditions. It produced 825 certificates, including 63 beyond
+            initialization greedy, and 857 optimal outcomes versus 837 fixed and
+            794 initialization-only outcomes. It used 101,910 RHS evaluations
+            versus 758,215 fixed. One regression versus initialization greedy
+            was preserved.
+          </p>
+          <p>
+            The prospective holdout contains 32 new eight-vertex graphs, four
+            starts and two offsets: 256 cases. The incumbent-retaining wrapper
+            returned three better cuts than fixed integration and 253 ties, with
+            no worse cuts. It improved two cuts over the unguarded wrapper. The
+            bound certified 135 cases, versus 86 at initialization. Sixteen
+            outcomes remained suboptimal.
+          </p>
+          <p>
+            The oracle enumerates small-graph partitions for evaluation only.
+            Neither the certificate nor the stopping wrapper consults it. The
+            guard's dominance over retained incumbents follows by construction;
+            the empirical results concern these graph populations and work
+            counts.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Native implementation, independent checks and limitations
+          </summary>
+          <p>
+            We executed Ark's unchanged current OBC specification and compiled
+            SciPy backend. Its coefficients and tolerance implementation differ
+            from the paper, so this is a current-source extension rather than a
+            reproduction of Table 1. We used a fixed five-cycle budget and a
+            simple edge-disjoint odd-cycle bound.
+          </p>
+          <p>
+            Independent checks reconstruct graph selection, all exact cut
+            optima, certificates, greedy policies, decoder results, chunk
+            accounting and summary totals. A separately expressed tighter RK45
+            integration agreed on fixed-arm cut values in all 1,152 cases. Both
+            native experiments reproduced five artifacts byte for byte in fresh
+            runs. There were no false certificates.
+          </p>
+          <p>
+            The graph sizes are small and authored. RHS counts do not establish
+            hardware speed, energy savings or large-graph performance.
+            Independent numerical integration covered fixed trajectories;
+            chunked traces have native fresh-run equality, policy reconstruction
+            and combinatorial checks rather than separate integration of every
+            chunk.
+          </p>
+        </details>
+        <details>
+          <summary>Paper, source provenance and reproducibility</summary>
+          <p>
+            Related work: Wang, Cowan, Rührmair and Achour,
+            <a href="https://arxiv.org/abs/2309.08774v3"
+              >Design of Novel Analog Compute Paradigms with Ark</a
+            >. We read the full 13-page preprint, including its compiler and
+            validator algorithms, all three case studies and references. We do
+            not claim to have read the 18-page published version or the entire
+            implementation repository.
+          </p>
+          <p>
+            <a
+              href="https://github.com/WangYuNeng/Ark/tree/b7c92449685b4e4be2abc4f50157dd766304ccf2"
+              >Tested upstream revision</a
+            >. No root license declaration was found in that tree, so its
+            implementation is fetched privately and not redistributed here. This
+            project contains our own review code, checkers, authored inputs and
+            numerical results.
+          </p>
+          <p>
+            The paper already discusses decoder-tolerance recovery under
+            mismatch. We do not claim that as our idea. Our
+            <a href="https://github.com/Harsh23Kashyap/phase-and-proof"
+              >repository</a
+            >
+            retains the first candidate, its regression, both prospective
+            protocols, complete records, reading scope and reproduction
+            evidence.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Harsh Kashyap · Independent oscillator-solver study</span
+      ><a href="mailto:harsh.kashyap2001@gmail.com">Contact</a>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
