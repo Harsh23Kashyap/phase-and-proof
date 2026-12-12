@@ -1,0 +1,14 @@
+Independently integrated 112 /896
+Independently integrated 224 /896
+Independently integrated 336 /896
+Independently integrated 448 /896
+Independently integrated 560 /896
+Independently integrated 672 /896
+Independently integrated 784 /896
+Independently integrated 896 /896
+{
+  "cases": 896,
+  "max_absolute_normalized_phase_difference": 3.6533394108806405e-06,
+  "fixed_cut_disagreements": 0,
+  "comparison": "native compiled DOP853 rtol1e-8/atol1e-10 versus independently re-expressed RK45 rtol1e-10/atol1e-12"
+}
