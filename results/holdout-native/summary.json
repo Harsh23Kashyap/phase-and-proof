@@ -1,0 +1,54 @@
+{
+  "cases": 256,
+  "certified": 135,
+  "initial_greedy_certified": 86,
+  "additional_certificates": 49,
+  "fixed_optimal": 237,
+  "candidate_optimal": 238,
+  "initial_greedy_optimal": 164,
+  "candidate_minus_fixed_cut": {
+    "wins": 1,
+    "ties": 255,
+    "losses": 0
+  },
+  "actual_rhs_evaluations": {
+    "fixed": 311546,
+    "candidate": 193721
+  },
+  "false_certificates": 0,
+  "source_decoder_acceptance_by_lift": {
+    "default": {
+      "-16": 253,
+      "0": 102,
+      "16": 249
+    },
+    "atol0.1": {
+      "-16": 254,
+      "0": 180,
+      "16": 253
+    },
+    "fixed_angular": {
+      "-16": 180,
+      "0": 180,
+      "16": 180
+    }
+  },
+  "guarded_optimal": 240,
+  "guarded_comparisons": {
+    "fixed": {
+      "wins": 3,
+      "ties": 253,
+      "losses": 0
+    },
+    "initial_greedy": {
+      "wins": 76,
+      "ties": 180,
+      "losses": 0
+    },
+    "candidate": {
+      "wins": 2,
+      "ties": 254,
+      "losses": 0
+    }
+  }
+}
