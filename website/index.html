@@ -8,17 +8,29 @@
       content="Review oscillator Max-Cut results, inspect an optimality certificate and test a partition against the recorded evidence."
     />
     <title>Phase & Proof · Can the solver stop here?</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23292c25'/%3E%3Cpath d='M8 8L24 8L16 25Z' fill='none' stroke='%23f0c563' stroke-width='2'/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="style.css" />
-  <style id="study-focus-visibility">
-@layer study-focus-visibility {
-  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible {
-    outline: 2px solid #ffffff !important;
-    outline-offset: 2px !important;
-    box-shadow: 0 0 0 4px #24342d !important;
-  }
-}
-</style>
-</head>
+    <style id="study-focus-visibility">
+      @layer study-focus-visibility {
+        :where(
+            a,
+            button,
+            input,
+            select,
+            textarea,
+            summary,
+            [tabindex]
+          ):focus-visible {
+          outline: 2px solid #ffffff !important;
+          outline-offset: 2px !important;
+          box-shadow: 0 0 0 4px #24342d !important;
+        }
+      }
+    </style>
+  </head>
   <body>
     <a class="skip" href="#bench">Skip to the certificate desk</a>
     <header>
@@ -34,9 +46,8 @@
           <p class="eyebrow">RELATED TO ARK · STANFORD NCS LAB</p>
           <h1>Can the solver<br />stop here?</h1>
           <p class="intro">
-            A good-looking partition is not a proof. Pair an oscillator result
-            with a checkable cut certificate—and keep the cheaper baseline in
-            view.
+            Inspect a recorded oscillator result, its cut certificate and the
+            cheaper initialization control.
           </p>
           <a class="cta" href="#bench"
             >Inspect a real case <span aria-hidden="true">↘</span></a
@@ -117,6 +128,42 @@
               ></div>
               <button id="reset">Restore saved partition</button>
               <p id="edit-status" role="status" class="fine"></p>
+              <details id="partition-table">
+                <summary>Read partition and reviewed edges</summary>
+                <div
+                  class="table-wrap"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Reviewed vertex partition"
+                >
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Vertex</th>
+                        <th scope="col">Part</th>
+                      </tr>
+                    </thead>
+                    <tbody id="vertex-rows"></tbody>
+                  </table>
+                </div>
+                <div
+                  class="table-wrap"
+                  tabindex="0"
+                  role="region"
+                  aria-label="Reviewed edges and highlighted witness"
+                >
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Edge</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Highlight</th>
+                      </tr>
+                    </thead>
+                    <tbody id="edge-rows"></tbody>
+                  </table>
+                </div>
+              </details>
             </div>
             <div class="proof">
               <p class="eyebrow">INDEPENDENT LOCAL CHECK</p>
@@ -137,7 +184,8 @@
               <p class="fine">
                 Every odd cycle leaves at least one edge uncut. Edge-disjoint
                 cycles give independent contributions to the bound. The exact
-                optimum below is evaluation-only and did not drive stopping.
+                optimum shown separately is evaluation-only and did not drive
+                stopping.
               </p>
             </div>
           </div>
@@ -170,10 +218,10 @@
               <table>
                 <thead>
                   <tr>
-                    <th>Policy</th>
-                    <th>Cut</th>
-                    <th>RHS evaluations</th>
-                    <th>Certified</th>
+                    <th scope="col">Policy</th>
+                    <th scope="col">Cut</th>
+                    <th scope="col">RHS evaluations</th>
+                    <th scope="col">Certified</th>
                   </tr>
                 </thead>
                 <tbody id="policy-rows"></tbody>
@@ -188,10 +236,10 @@
               <table>
                 <thead>
                   <tr>
-                    <th>Checkpoint</th>
-                    <th>Cycles computed</th>
-                    <th>Greedy cut</th>
-                    <th>Chunk RHS evaluations</th>
+                    <th scope="col">Checkpoint</th>
+                    <th scope="col">Cycles computed</th>
+                    <th scope="col">Greedy cut</th>
+                    <th scope="col">Chunk RHS evaluations</th>
                   </tr>
                 </thead>
                 <tbody id="history-rows"></tbody>
@@ -202,7 +250,7 @@
             <div class="phase-heading">
               <div>
                 <p class="eyebrow">FIXED-RUN PHASE TRACE</p>
-                <h3>Watch the oscillators settle.</h3>
+                <h3>Inspect the recorded phases.</h3>
               </div>
               <button id="play">Play phase trace</button>
             </div>
@@ -227,6 +275,27 @@
               repository.
             </p>
           </div>
+          <details id="phase-table">
+            <summary>Read the 101 displayed phase checkpoints</summary>
+            <p>
+              Zero-based checkpoints from the separate fixed-horizon run. Phases
+              are in units of π radians; these are the exact saved values shown
+              by the dials.
+            </p>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Fixed-run phase checkpoints; scroll for all vertices"
+            >
+              <table>
+                <thead>
+                  <tr id="phase-columns"></tr>
+                </thead>
+                <tbody id="phase-rows"></tbody>
+              </table>
+            </div>
+          </details>
           <details>
             <summary>Phase representation and the released decoder</summary>
             <p>
@@ -255,9 +324,12 @@
           </label>
           <p id="saved" role="status" class="fine"></p>
           <div class="downloads">
-            <button id="json">Download case & local review · JSON</button
-            ><button id="csv">Download reviewed cut · CSV</button
-            ><button id="history-csv">Download stopping history · CSV</button>
+            <button id="json" disabled>
+              Download case & local review · JSON</button
+            ><button id="csv" disabled>Download reviewed cut · CSV</button
+            ><button id="history-csv" disabled>
+              Download stopping history · CSV
+            </button>
           </div>
         </div>
       </section>

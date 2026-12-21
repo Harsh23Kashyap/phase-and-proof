@@ -41,7 +41,6 @@ button {
   background: transparent;
   color: var(--ink);
   cursor: pointer;
-  transition: background 0.15s;
 }
 button:hover {
   background: var(--panel);
@@ -117,14 +116,14 @@ section {
 }
 h1 {
   font:
-    normal clamp(49px, 5.9vw, 85px)/1.04 Georgia,
+    normal clamp(49px, 5.9vw, 85px) / 1.04 Georgia,
     serif;
   letter-spacing: -3px;
   margin: 22px 0;
 }
 h2 {
   font:
-    normal clamp(30px, 3.7vw, 48px)/1.16 Georgia,
+    normal clamp(30px, 3.7vw, 48px) / 1.16 Georgia,
     serif;
   letter-spacing: -1.5px;
   margin: 10px 0 24px;
@@ -157,7 +156,7 @@ h4 {
 }
 .result-number {
   font:
-    normal clamp(60px, 7vw, 90px)/1.3 Georgia,
+    normal clamp(60px, 7vw, 90px) / 1.3 Georgia,
     serif;
   color: #e2c997;
   margin-top: 20px;
@@ -565,4 +564,39 @@ footer {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Instrument labels keep their screen size across the split layouts. */
+#bench {
+  min-height: 100vh;
+}
+.controls > *,
+.desk > *,
+.opening > *,
+.findings-grid > * {
+  min-width: 0;
+}
+#network,
+#dials,
+#budget {
+  height: auto;
+}
+summary {
+  min-height: 44px;
+}
+#partition-table .table-wrap,
+#phase-table .table-wrap {
+  max-height: 420px;
+}
+#phase-rows td {
+  white-space: nowrap;
+  font:
+    14px/1.6 "Courier New",
+    monospace;
+}
+#phase-table th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--paper);
+  z-index: 1;
 }
